@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>EMBERFALL — Chart the Cinder Veil</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <div class="topbar">
+    <div class="brand">EMBERFALL<small>SV PYRELIGHT · CINDER VEIL</small></div>
+    <div class="mission" id="mission">Chart 6 worlds · recover 4 relics · <b>bring them home</b></div>
+    <div class="chips">
+      <span class="chip">FUEL <b id="chipFuel">68</b><span class="bar fuel"><i id="chipFuelBar" style="width:68%"></i></span></span>
+      <span class="chip">HULL <b id="chipHull">88</b></span>
+      <span class="chip">OXY <b id="chipOxy">91</b></span>
+      <span class="chip">EMBER <b id="chipEmber">1240</b></span>
+      <span class="chip">SPORES <b id="chipSpores">12</b></span>
+      <span class="chip">RELICS <b id="chipRelics">1/4</b></span>
+      <span class="chip">SOL <b id="chipSol">7 / 14</b></span>
+    </div>
+  </div>
+
+  <div class="rail-left">
+    <div class="panel">
+      <h3>Ship · SV Pyrelight</h3>
+      <div class="row"><span class="lbl">Fuel</span><span class="num" id="fuelNum">68 / 100</span></div>
+      <div class="bar fuel"><i id="fuelBar" style="width:68%"></i></div>
+      <div class="row"><span class="lbl">Hull</span><span class="num" id="hullNum">88 / 100</span></div>
+      <div class="bar hull"><i id="hullBar" style="width:88%"></i></div>
+      <div class="row"><span class="lbl">Oxygen</span><span class="num" id="oxyNum">91 / 100</span></div>
+      <div class="bar oxy"><i id="oxyBar" style="width:91%"></i></div>
+      <div class="row"><span class="lbl">Score</span><span class="num" id="scoreNum">5120</span></div>
+      <div class="row"><span class="lbl">Data</span><span class="num" id="dataNum">320</span></div>
+    </div>
+    <div class="panel">
+      <h3>Crew · Morale 84</h3>
+      <ul class="obj" id="crewList"></ul>
+    </div>
+    <div class="panel">
+      <h3>Ship Systems</h3>
+      <div class="row"><span class="lbl">Drive</span><span class="num" id="sysDrive">NOMINAL</span></div>
+      <div class="row"><span class="lbl">Scanner</span><span class="num" id="sysScan">READY [E]</span></div>
+      <div class="row"><span class="lbl">Autopilot</span><span class="num" id="sysAuto">OFF — CLICK A WORLD</span></div>
+      <div class="row"><span class="lbl">Discoveries</span><span class="num" id="sysDisc">6</span></div>
+    </div>
+  </div>
+
+  <canvas id="map" width="754" height="560"></canvas>
+  <div class="banner hidden" id="banner"></div>
+
+  <div class="rail-right">
+    <div class="panel">
+      <h3>Expedition Objectives</h3>
+      <ul class="obj" id="objectives"></ul>
+      <div class="row" style="margin-top:6px"><span class="lbl">Grand chart</span><span class="num" id="chartPct">56%</span></div>
+    </div>
+    <div class="panel">
+      <h3>Target</h3>
+      <div class="row"><span class="num" id="targetName" style="font-size:15px">Pyre</span><span class="muted" id="targetDist">412 away</span></div>
+      <p class="muted" id="targetDesc" style="margin:4px 0 2px">A sea of slow ash under a thin sky.</p>
+      <div class="row"><span class="lbl">Course cost</span><span class="num" id="targetCost">12 fuel</span></div>
+      <div class="row"><span class="lbl">Yield</span><span class="num" id="targetYield">+22 data · +4 spores</span></div>
+      <div class="btnrow">
+        <button class="btn primary" id="btnScan">SCAN [E]</button>
+        <button class="btn" id="btnLand">LAND / HARVEST [F]</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Discovery Log <span class="muted" id="logCount">6 found</span></h3>
+      <ul class="log" id="logList"></ul>
+    </div>
+  </div>
+
+  <div class="promptbar"><span id="prompt">Hold <b>E</b> — survey Pyre</span><span class="keys">[WASD] thrust · [E] scan · [F] land · [SPACE] brake · [M] mute · [P] pause</span></div>
+
+  <div class="title-screen" id="titleScreen">
+    <h1>EMBERFALL</h1>
+    <h2>CHART THE CINDER VEIL</h2>
+    <p>Four relics sleep in the dark between the ember worlds. Chart six worlds,
+    wake the relics, and bring them home to Emberhold before Sol 14 — or the Veil keeps you.</p>
+    <button class="btn primary start" id="btnStart">LAUNCH EXPEDITION</button>
+    <div class="foot">WASD thrust · E scan · F land · click a world to plot a course · no network, plays offline</div>
+  </div>
+
+  <div class="end-screen hidden" id="endScreen">
+    <h1 id="endTitle">EXPEDITION COMPLETE</h1>
+    <p id="endText"></p>
+    <div class="stats" id="endStats"></div>
+    <button class="btn primary start" id="btnAgain">FLY AGAIN [R]</button>
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
