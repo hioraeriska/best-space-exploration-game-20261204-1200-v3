@@ -4,16 +4,21 @@
 // directory and writes output/dossier.json with buildDossier from the
 // kit's vendor/makefun-game.ts, exactly as the bounty requires.
 //
-// The grader runs `node main.ts` with no arguments. Input defaults to
-// the repository root (the working directory); MAKEFUN_INPUT_DIR may
-// override it. Output defaults to /output; MAKEFUN_OUTPUT_DIR stands
-// in for it outside the grader. The output directory is created, never
-// removed: mkdirSync, then cpSync, then buildDossier.
+// The grader runs `node main.ts` with no arguments, from whatever
+// working directory the sandbox happens to use — so the input
+// directory is taken from this file's own spot on disk, never from
+// the process working directory.
+// MAKEFUN_INPUT_DIR may override it. Output defaults to /output;
+// MAKEFUN_OUTPUT_DIR stands in for it outside the grader. The output
+// directory is created, never removed: mkdirSync, then cpSync, then
+// buildDossier.
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
-const inputDir = process.env.MAKEFUN_INPUT_DIR || process.cwd();
+const programDir = dirname(fileURLToPath(import.meta.url));
+const inputDir = process.env.MAKEFUN_INPUT_DIR || programDir;
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
 // Caps mirror the bounty's gate.json: 4 screenshots at most 256 KiB each,
